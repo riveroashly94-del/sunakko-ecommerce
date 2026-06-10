@@ -16,21 +16,8 @@ const ANIME_EMOJIS = {
   'Pokémon': '⚡',
 };
 
-const ANIME_COLORS = {
-  'Naruto': 'FF69B4',
-  'Dragon Ball': 'FF7F7F',
-  'One Piece': '77DD77',
-  'Attack on Titan': '555555',
-  'Demon Slayer': 'E0559A',
-  'My Hero Academia': 'FF69B4',
-  'Jujutsu Kaisen': '2D2D2D',
-  'Pokémon': 'FF4444',
-};
-
 function getProductImageSrc(product) {
-  const color = ANIME_COLORS[product.anime] || 'FF69B4';
-  const text = encodeURIComponent(product.name);
-  return `https://placehold.co/400x400/${color}/ffffff?text=${text}&font=raleway`;
+  return product.image;
 }
 
 export { cart };
@@ -107,7 +94,6 @@ function renderProducts(productList) {
 
 function productCard(product) {
   const inCart = cart.getAll().some(c => c.id === product.id);
-  const emoji = ANIME_EMOJIS[product.anime] || '🧊';
   const trending = esAnimeDelMes(product.anime);
   const precioFinal = trending ? getPrecioConDescuento(product.price) : product.price;
 
@@ -172,7 +158,6 @@ function openQuickView(product) {
   const modal = document.getElementById('quick-view-modal');
   const overlay = document.getElementById('quick-view-overlay');
   const closeBtn = document.getElementById('quick-view-close');
-  const emoji = ANIME_EMOJIS[product.anime] || '🧊';
 
   document.getElementById('qv-badge').textContent = product.badge || '';
   document.getElementById('qv-emoji').src = getProductImageSrc(product);
