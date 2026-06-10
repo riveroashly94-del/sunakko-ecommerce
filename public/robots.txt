@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /catalogo
+Allow: /producto/
+Allow: /categoria/
+Disallow: /checkout
+Disallow: /thank-you
+Disallow: /api/
+Disallow: /*?*
+Sitemap: https://animebottles.com/sitemap.xml

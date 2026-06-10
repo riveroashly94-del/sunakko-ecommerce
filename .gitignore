@@ -1,0 +1,23 @@
+# Dependencias (NUNCA subir esto, pesa muchísimo)
+node_modules/
+
+# Archivos de construcción (Vite los genera automáticamente en Vercel)
+dist/
+build/
+
+# Variables de entorno (Aquí van tus contraseñas y claves API reales)
+.env
+.env.local
+.env.*.local
+
+# Archivos de logs y debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archivos del sistema operativo (Mac/Windows)
+.DS_Store
+Thumbs.db
+
+# Directorios de Vercel (Configuraciones locales de la terminal)
+.vercel/

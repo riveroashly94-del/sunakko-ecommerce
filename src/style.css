@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Quicksand:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Quicksand', system-ui, sans-serif;
+  --font-display: 'Orbitron', sans-serif;
+
+  --color-sunakko-pink: #FF69B4;
+  --color-sunakko-pink-light: #FFB6C1;
+  --color-sunakko-pink-dark: #E0559A;
+  --color-sunakko-cream: #FFF8F0;
+  --color-sunakko-mint: #77DD77;
+  --color-sunakko-coral: #FF7F7F;
+
+  --radius-bubble: 1.5rem;
+  --radius-bubble-lg: 2rem;
+  --radius-bubble-xl: 3rem;
+
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-bounce-gentle: bounce-gentle 2s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes bounce-gentle {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.02); }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+}
+
+body {
+  background-color: var(--color-sunakko-cream);
+  font-family: 'Quicksand', system-ui, sans-serif;
+}
+
+@layer utilities {
+  .text-shadow-pink {
+    text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+  }
+  .bubble-shadow {
+    box-shadow: 0 8px 32px rgba(255, 105, 180, 0.15);
+  }
+}
