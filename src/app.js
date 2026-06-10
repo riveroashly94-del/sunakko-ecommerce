@@ -16,6 +16,23 @@ const ANIME_EMOJIS = {
   'Pokémon': '⚡',
 };
 
+const ANIME_COLORS = {
+  'Naruto': 'FF69B4',
+  'Dragon Ball': 'FF7F7F',
+  'One Piece': '77DD77',
+  'Attack on Titan': '555555',
+  'Demon Slayer': 'E0559A',
+  'My Hero Academia': 'FF69B4',
+  'Jujutsu Kaisen': '2D2D2D',
+  'Pokémon': 'FF4444',
+};
+
+function getProductImageSrc(product) {
+  const color = ANIME_COLORS[product.anime] || 'FF69B4';
+  const text = encodeURIComponent(product.name);
+  return `https://placehold.co/400x400/${color}/ffffff?text=${text}&font=raleway`;
+}
+
 export { cart };
 
 /* ==================================================================
@@ -110,7 +127,7 @@ function productCard(product) {
       <div class="aspect-square bg-gradient-to-br from-sunakko-pink/5 to-sunakko-cream flex items-center justify-center p-6 relative overflow-hidden">
         <div class="w-full h-full rounded-bubble bg-gradient-to-br from-sunakko-pink/10 to-sunakko-mint/10 flex items-center justify-center relative">
           ${badgeHtml}${trendingBadgeHtml}
-          <span class="text-6xl group-hover:scale-110 transition-transform duration-300 animate-float" style="animation-delay:${Math.random() * 2}s">${emoji}</span>
+          <img src="${getProductImageSrc(product)}" alt="${product.name}" class="w-full h-full object-contain p-2 group-hover:scale-110 transition-transform duration-300 animate-float" style="animation-delay:${Math.random() * 2}s" loading="lazy" />
         </div>
       </div>
       <div class="p-4 flex-1 flex flex-col">
@@ -158,7 +175,7 @@ function openQuickView(product) {
   const emoji = ANIME_EMOJIS[product.anime] || '🧊';
 
   document.getElementById('qv-badge').textContent = product.badge || '';
-  document.getElementById('qv-emoji').textContent = emoji;
+  document.getElementById('qv-emoji').src = getProductImageSrc(product);
   document.getElementById('qv-anime').textContent = product.anime;
   document.getElementById('qv-name').textContent = product.name;
   document.getElementById('qv-description').textContent = product.description;
@@ -307,8 +324,8 @@ function updateCartUI() {
 
   itemsEl.innerHTML = cartItems.map(item => `
     <div class="flex gap-4 py-3 border-b border-sunakko-pink/10 last:border-0">
-      <div class="w-16 h-16 bg-gradient-to-br from-sunakko-pink/10 to-sunakko-mint/10 rounded-bubble flex items-center justify-center flex-shrink-0">
-        <span class="text-2xl">${ANIME_EMOJIS[item.anime] || '🧊'}</span>
+      <div class="w-16 h-16 bg-gradient-to-br from-sunakko-pink/10 to-sunakko-mint/10 rounded-bubble flex items-center justify-center flex-shrink-0 overflow-hidden">
+        <img src="${getProductImageSrc(item)}" alt="${item.name}" class="w-full h-full object-contain p-1" loading="lazy" />
       </div>
       <div class="flex-1 min-w-0">
         <h4 class="font-medium text-sm text-gray-900 truncate">${item.name}</h4>
